@@ -2,8 +2,7 @@
 
 **TTTN3133 Secure Programming · Group Project · Group APEX · Case Study 5**
 
-**Public HTML overview:** https://julian0771.github.io/TTTN3133-Case5-LogiSupply-APEX/  
-**Interactive web demo:** https://julian0771.github.io/TTTN3133-Case5-LogiSupply-APEX/interactive.html  
+**Interactive HTML demo:** https://julian0771.github.io/TTTN3133-Case5-LogiSupply-APEX/interactive.html  
 **GitHub repository:** https://github.com/Julian0771/TTTN3133-Case5-LogiSupply-APEX
 
 This repository contains a minimal, runnable reconstruction of the six flaws in Case Study 5
