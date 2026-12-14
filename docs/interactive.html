@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LogiSupply · Interactive Security Demo · Group APEX</title>
+<style>
+:root{--cream:#faf7f2;--paper:#fbf8f2;--ink:#14110f;--navy:#0e1b2a;--muted:#6b6259;--rule:#d8d0c4;--red:#b3252c;--green:#1f6f5c;--panel:#ece6dc;--dark:#14110f;--code:#ece6dc;--blue:#0563c1}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 Calibri,"Segoe UI",Arial,sans-serif}
+button,input,select{font:inherit}
+.topbar{max-width:1380px;margin:0 auto;padding:22px 24px 16px;display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;border-bottom:1px solid var(--rule)}
+.kicker{font:700 10px/1.4 Consolas,monospace;letter-spacing:.13em;color:var(--red);text-transform:uppercase}
+.topbar h1{font:700 34px/1.05 Georgia,"Times New Roman",serif;margin:8px 0 2px;letter-spacing:-.01em}
+.topbar h1 em{font-style:italic;color:var(--muted);font-weight:400}
+.sub{color:var(--muted);margin:0;font-size:14px;max-width:760px}
+.top-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--ink);background:transparent;color:var(--ink);padding:9px 14px;border-radius:2px;cursor:pointer;font-weight:700;font-size:13px;transition:.15s}
+.btn:hover{background:var(--panel)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#2d2824}
+.btn.danger{border-color:var(--red);color:var(--red)}
+.btn.safe{border-color:var(--green);color:var(--green)}
+.btn:disabled{opacity:.45;cursor:wait}
+.btn.small{padding:5px 10px;font-size:11px}
+.btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.note{max-width:1380px;margin:0 auto;padding:10px 24px 0;color:var(--muted);font-size:12.5px}
+.note b{color:var(--red);font-family:Consolas,monospace;font-size:11px;letter-spacing:.04em}
+.app{max-width:1380px;margin:18px auto 0;padding:0 24px 30px;display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px}
+.sidebar{background:var(--cream);border:1px solid var(--rule);padding:15px 13px;align-self:start;position:sticky;top:14px}
+.side-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid var(--rule);padding:0 5px 9px;margin-bottom:9px;font:700 10px/1.3 Consolas,monospace;letter-spacing:.1em;color:var(--red)}
+.side-head span{color:var(--muted);letter-spacing:0}
+#flawList{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+.flaw-item{display:flex;width:100%;gap:9px;align-items:flex-start;text-align:left;border:1px solid transparent;background:transparent;cursor:pointer;padding:9px 8px;color:var(--ink)}
+.flaw-item:hover{background:#f3eee5}
+.flaw-item.selected{background:#fff;border-color:var(--ink)}
+.flaw-num{font:700 11px/1.5 Consolas,monospace;color:var(--red);min-width:22px}
+.flaw-name{font-family:Georgia,serif;font-size:14px;line-height:1.25;font-weight:700}
+.flaw-meta{display:block;font:10px/1.5 Consolas,monospace;color:var(--muted);margin-top:2px}
+.dot{width:8px;height:8px;border-radius:50%;background:#c8c0b4;margin:5px 0 0 auto;flex:0 0 auto}
+.dot.v{background:var(--red)}.dot.s{background:var(--green)}.dot.both{background:var(--navy)}
+.side-hint{font-size:11px;color:var(--muted);line-height:1.45;border-top:1px solid var(--rule);margin-top:12px;padding:10px 4px 0}
+.stage{min-width:0}
+.stage-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;border-bottom:1px solid var(--ink);padding-bottom:12px}
+.stage-head h2{font:700 29px/1.1 Georgia,"Times New Roman",serif;margin:5px 0 5px;letter-spacing:-.01em}
+.stage-head p{margin:0;color:var(--muted);max-width:860px;font-size:14px}
+.status{font:700 10px/1.3 Consolas,monospace;letter-spacing:.07em;border:1px solid var(--rule);padding:8px 10px;color:var(--muted);white-space:nowrap;background:#fff}
+.status.v{border-color:var(--red);color:var(--red)}.status.s{border-color:var(--green);color:var(--green)}.status.both{border-color:var(--navy);color:var(--navy)}
+.grid-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:15px;margin-top:15px}
+.panel{border:1px solid var(--rule);background:#fff;padding:13px 14px 14px;min-width:0}
+.panel.vuln{border-top:3px solid var(--red)}
+.panel.safe{border-top:3px solid var(--green)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:7px}
+.tag{font:700 10px/1.3 Consolas,monospace;letter-spacing:.07em}
+.tag.red{color:var(--red)}.tag.teal{color:var(--green)}
+.desc{min-height:43px;margin:0 0 8px;color:var(--muted);font-size:12.5px;line-height:1.42}
+pre.code{background:var(--dark);color:var(--code);padding:11px 12px;overflow-x:auto;margin:0 0 10px;font:11px/1.48 Consolas,monospace;min-height:85px;white-space:pre;border-radius:2px}
+.terminal{background:#0d0b0a;color:#e9e2d7;border-left:3px solid var(--rule);padding:10px 12px;min-height:95px;max-height:230px;overflow:auto;font:11.5px/1.5 Consolas,monospace;white-space:pre-wrap;word-break:break-word;border-radius:2px}
+.panel.vuln .terminal{border-left-color:var(--red)}
+.panel.safe .terminal{border-left-color:var(--green)}
+.terminal .prompt{color:#b9aea0}
+.terminal .ok{color:#9fd0b5}
+.terminal .bad{color:#ef9c94}
+.terminal .dim{color:#a59a8c}
+.interactive{margin-top:15px;border:1px solid var(--rule);background:var(--cream);padding:13px 15px}
+.interactive h3{margin:0 0 9px;font:700 10px/1.3 Consolas,monospace;letter-spacing:.1em;color:var(--red);text-transform:uppercase}
+.control-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.control-row label,.label{font:700 10px/1.3 Consolas,monospace;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+select,input[type=number],input[type=text]{border:1px solid #bdb5a8;background:#fff;padding:7px 9px;border-radius:1px;color:var(--ink);font-size:13px}
+input[type=text]{min-width:270px;flex:1}
+input[type=number]{width:100px}
+code{font-family:Consolas,monospace;font-size:.92em;background:#f1ece2;padding:1px 4px}
+.help{font-size:11.5px;color:var(--muted)}
+.mini{border:1px solid var(--rule);background:#fff;padding:4px 8px;cursor:pointer;font:11px Consolas,monospace;color:var(--ink)}
+.mini:hover{border-color:var(--ink)}
+.pool{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.conn{border:1px solid var(--rule);background:#fff;padding:5px 8px;font:11px Consolas,monospace;color:var(--muted)}
+.conn b{color:var(--ink)}.conn.busy{border-color:var(--red);color:var(--red)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:7px 0}
+.stepk{font:11px Consolas,monospace;border:1px solid var(--rule);background:#fff;padding:5px 8px}
+.evidence{margin-top:15px;border-left:4px solid var(--red);background:#fff;padding:11px 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
+.evidence b{display:block;font:700 10px/1.3 Consolas,monospace;letter-spacing:.1em;color:var(--red);margin-bottom:3px}
+footer{max-width:1380px;margin:0 auto;padding:0 24px 34px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font:11px/1.5 Consolas,monospace}
+footer a{color:var(--red);text-decoration:none}
+footer a:hover{text-decoration:underline}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{position:static}.grid-two{grid-template-columns:1fr}.stage-head h2{font-size:24px}}
+@media(max-width:560px){.topbar h1{font-size:28px}.topbar{padding:16px 15px}.app{padding:0 15px 25px}.note{padding:10px 15px 0}.grid-two{grid-template-columns:1fr}footer{padding:0 15px 25px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <div class="kicker">TTTN3133 Secure Programming · Group Project · Group APEX</div>
+    <h1>LogiSupply <em>Interactive Demo</em></h1>
+    <p class="sub">Case Study 5 · Six flaws · Vulnerable build vs. secure refactor. Choose a flaw, run both sides, and compare the measurement.</p>
+  </div>
+  <div class="top-actions">
+    <button class="btn primary" id="runAll" type="button">Run all six</button>
+    <button class="btn" id="resetAll" type="button">Reset all</button>
+  </div>
+</header>
+<div class="note"><b>SIMULATION NOTE</b> — This page replays the measured behaviour of <code>code/logisupply-demo</code> in the browser. It does not execute vulnerable code in your browser; the real Python, Java and C++ services are in the GitHub repository.</div>
+<main class="app">
+  <aside class="sidebar" aria-label="Flaws">
+    <div class="side-head">SIX FLAWS <span id="progress">0 / 6 compared</span></div>
+    <ol id="flawList"></ol>
+    <div class="side-hint">Each run uses the same input for both builds. Green means the secure build blocked the attack while keeping normal function.</div>
+  </aside>
+  <section class="stage" aria-live="polite">
+    <div class="stage-head">
+      <div>
+        <div class="kicker" id="flawKicker"></div>
+        <h2 id="flawTitle"></h2>
+        <p id="flawSummary"></p>
+      </div>
+      <div class="status" id="statusBadge">NOT RUN</div>
+    </div>
+    <div class="grid-two">
+      <div class="panel vuln">
+        <div class="panel-head"><span class="tag red">VULNERABLE BUILD</span><button class="btn small danger" id="runVuln" type="button">Run vulnerable</button></div>
+        <p class="desc" id="vulnDesc"></p>
+        <pre class="code" id="vulnCode"></pre>
+        <div class="terminal" id="vulnTerminal"></div>
+      </div>
+      <div class="panel safe">
+        <div class="panel-head"><span class="tag teal">SECURE BUILD</span><button class="btn small safe" id="runSafe" type="button">Run secure</button></div>
+        <p class="desc" id="safeDesc"></p>
+        <pre class="code" id="safeCode"></pre>
+        <div class="terminal" id="safeTerminal"></div>
+      </div>
+    </div>
+    <div class="interactive" id="interactive"></div>
+    <div class="evidence"><b>MEASURED EVIDENCE · THIS FLAW</b><span id="evidenceText"></span></div>
+  </section>
+</main>
+<footer>
+  <span>TTTN3133 · Group APEX · Case Study 5 · LogiSupply</span>
+  <span><a href="./">Project overview</a> · <a href="TTTN3133_GroupProject_APEX_Report.pdf">Report PDF</a> · <a href="https://github.com/Julian0771/TTTN3133-Case5-LogiSupply-APEX">GitHub repository</a></span>
+</footer>
+<script>
+const V = {"f1": {"growth": [{"prefix_length": 18, "input_length": 19, "elapsed_ms": 6.6}, {"prefix_length": 20, "input_length": 21, "elapsed_ms": 26.1}, {"prefix_length": 22, "input_length": 23, "elapsed_ms": 99.8}, {"prefix_length": 24, "input_length": 25, "elapsed_ms": 397.0}, {"prefix_length": 26, "input_length": 27, "elapsed_ms": 1561.4}], "secure_reject": "result=INVALID reason=length_exceeds_64 input_length=5001 elapsed_ms=0.0", "secure_valid": "result=VALID input_length=7 elapsed_ms=0.0"}, "f2": {"token1": "00005e3b000053a9000038cd00006408", "token2": "0000119300007da9000013f500005759", "attempts": 31, "seed": 1797261730, "predicted": "0000119300007da9000013f500005759", "safe_token1": "f28d97b989583c817387acf52314f36f", "safe_token2": "f1d883bc2c8486c2da033780047956fc", "safe_attempts": 61, "safe_match": null}, "f3": {"vuln": ["error-query#1 -> handled error on db-conn-1 (connection not released) | idle=2/3", "error-query#2 -> handled error on db-conn-2 (connection not released) | idle=1/3", "error-query#3 -> handled error on db-conn-3 (connection not released) | idle=0/3", "error-query#4 -> Connection pool exhausted | idle=0/3", "error-query#5 -> Connection pool exhausted | idle=0/3", "valid-query -> FAILED: Connection pool exhausted | idle=0/3"], "safe": ["error-query#1 -> handled error on db-conn-1 (connection released) | idle=3/3", "error-query#2 -> handled error on db-conn-2 (connection released) | idle=3/3", "error-query#3 -> handled error on db-conn-3 (connection released) | idle=3/3", "error-query#4 -> handled error on db-conn-1 (connection released) | idle=3/3", "error-query#5 -> handled error on db-conn-2 (connection released) | idle=3/3", "valid-query -> stock(SKU-001)=321 via db-conn-3 | idle=3/3"]}, "f4": {"payload": "12345 & echo INJECTED_BY_ATTACKER", "vuln_output": "result=exit=0 output=LOGISUPPLY-BARCODE 12345  INJECTED_BY_ATTACKER", "safe_rejected": "result=REJECTED barcode text must match [A-Za-z0-9-]{1,32}", "safe_valid": "result=LOGI-BARCODE-12345"}, "f5": {"vuln_stdout": ["phase=checked file=inventory_export.tmp exists=false", "phase=written file=inventory_export.tmp bytes=41"], "victim_after": "sku,stock\nSKU-001,0\nSKU-002,17\nSKU-003,4\n", "victim_overwritten": true, "safe_stdout": ["phase=created file=inventory-export-23922aa3a85677cb.tmp bytes=41 method=CREATE_NEW+random-name"], "created_file": "inventory-export-23922aa3a85677cb.tmp", "victim_intact": true, "victim_original": "root:5f4dcc3b5aa765d61d8327deb882cf99:0:0:root:/root:/bin/sh\n"}, "f6": {"vuln_before": "stock=120", "vuln_accepted": {"status": 200, "body": "accepted sku=SKU-001 stock=0 reorder=triggered"}, "vuln_after": "stock=0", "no_key": {"status": 401, "body": "unauthorized"}, "wrong_key": {"status": 401, "body": "unauthorized"}, "range_bad": {"status": 422, "body": "invalid telemetry"}, "after_attacks": {"status": 200, "body": "stock=120"}, "valid": {"status": 200, "body": "accepted sku=SKU-001 stock=95"}, "after_valid": {"status": 200, "body": "stock=95"}}, "sast": {"vuln_raw": 13, "secure_raw": 10, "tool": "semgrep-core version: 1.123.0"}};
+const FLAWS = [{"id": 1, "short": "ReDoS", "title": "Regular Expression Denial of Service", "where": "POST /inventory/search", "cwe": "CWE-1333", "summary": "A nested-quantifier regex is applied to an unbounded SKU string, so one crafted request can stall the search worker.", "vulnDesc": "The SKU validator uses ^([a-zA-Z0-9]+)+$. A non-matching string makes the engine retry exponentially many splits.", "safeDesc": "Unroll the pattern to ^[a-zA-Z0-9]{1,64}$ and reject over-length input before the regex engine runs.", "vCode": "SKU = re.compile(r\"^([a-zA-Z0-9]+)+$\")\nvalid = SKU.fullmatch(sku) is not None", "sCode": "MAX_SKU_LENGTH = 64\nSKU = re.compile(r\"^[a-zA-Z0-9]{1,64}$\")\nif len(sku) > MAX_SKU_LENGTH: reject()", "evidence": "CPython 3.12.14 measured growth: 19→21→23→25→27 characters takes 6.6 → 26.1 → 99.8 → 397.0 → 1561.4 ms. 5,001 characters: vulnerable build times out after 2.0 s; secure build rejects in 0.0 ms."}, {"id": 2, "short": "Weak PRNG", "title": "Weak PRNG for Session Keys", "where": "SessionKeyGenerator.cpp", "cwe": "CWE-338", "summary": "Session tokens are generated from srand(time(NULL)) and rand(); an attacker who knows the approximate issue time can search the seed space.", "vulnDesc": "A 32-bit time seed and four rand() outputs make the next token predictable once the seed is found.", "safeDesc": "Use 128-bit tokens from the operating-system CSPRNG (BCryptGenRandom) and never derive a secret from the clock.", "vCode": "std::srand((unsigned)seed);   // seed = time(NULL)\nfor (int i=0; i<4; ++i) token += rand_hex8();", "sCode": "unsigned char buffer[16];\nBCryptGenRandom(nullptr, buffer, sizeof(buffer),\n                BCRYPT_USE_SYSTEM_PREFERRED_RNG);", "evidence": "Vulnerable build: seed recovered in 31 candidate attempts; token2 predicted exactly. Secure build: 61 time-based seeds tested, no match; 128-bit CSPRNG tokens."}, {"id": 3, "short": "Resource leak", "title": "Resource Leaks in Streams", "where": "InventoryDAO.java · Export.cpp", "cwe": "CWE-404", "summary": "The error path returns without releasing the borrowed database connection, so repeated errors drain the pool.", "vulnDesc": "The connection is borrowed before the validation check and never released on the error return.", "safeDesc": "Wrap the connection in an AutoCloseable lease and use try-with-resources so close() runs on every path.", "vCode": "String conn = pool.borrow();\nif (!valid) return \"handled error\";   // never released\nreturn \"stock=321 via \" + conn;", "sCode": "try (ConnectionPool.Lease lease = pool.borrow()) {\n    if (!valid) return \"handled error\";\n    return \"stock=321 via \" + lease.name();\n}   // close() on every path", "evidence": "Vulnerable build: a 3-connection pool drops to 0/3 after three errors and the next valid query fails. Secure build: pool stays at 3/3 and the valid query returns stock(SKU-001)=321."}, {"id": 4, "short": "Command injection", "title": "Command Injection in Barcodes", "where": "POST /api/v1/barcode/generate", "cwe": "CWE-78", "summary": "User text is concatenated into a cmd.exe command. Shell metacharacters become syntax.", "vulnDesc": "The barcode text is appended to an OS command string and handed to cmd.exe /c.", "safeDesc": "Remove the shell, validate the text with ^[A-Za-z0-9-]{1,32}$ and render the barcode in-process.", "vCode": "new ProcessBuilder(\"cmd.exe\", \"/c\",\n    \"echo LOGISUPPLY-BARCODE \" + input).start();", "sCode": "ALLOWED = Pattern.compile(\"^[A-Za-z0-9-]{1,32}$\");\nif (!ALLOWED.matcher(input).matches()) reject();\nreturn \"LOGI-BARCODE-\" + input;", "evidence": "Payload 12345 & echo INJECTED_BY_ATTACKER: vulnerable output includes INJECTED_BY_ATTACKER. Secure build returns REJECTED for the payload and LOGI-BARCODE-12345 for the valid input."}, {"id": 5, "short": "TOCTOU temp file", "title": "Temporary-File Race Condition (TOCTOU)", "where": "/tmp/inventory_export.tmp", "cwe": "CWE-367 · CWE-377", "summary": "The export checks a fixed temporary path, then opens it later. An attacker can swap that path for a link to a protected file between the two steps.", "vulnDesc": "A static name in a shared directory is checked and later opened with truncation. The path can be replaced during the window.", "safeDesc": "Create a random file with a CSPRNG name in a private directory, using CREATE_NEW (or O_CREAT|O_EXCL) so an existing link cannot be followed.", "vCode": "auto target = shared / \"inventory_export.tmp\";\nif (exists(target)) return 4;        // check\nsleep_for(window);                   // export work\nstd::ofstream out(target, trunc);     // use", "sCode": "randomHex(suffix);                   // 64-bit CSPRNG\nCreateFileA(privateDir / (\"inventory-export-\" + suffix + \".tmp\"),\n            ..., CREATE_NEW, ...);", "evidence": "Vulnerable build: hard link placed at the fixed path during the 1,000 ms window; victim file overwritten with the CSV export. Secure build: victim file intact; random export file created in the private directory."}, {"id": 6, "short": "Unauthenticated IoT", "title": "Unauthenticated IoT Telemetry", "where": "POST /iot/v1/telemetry", "cwe": "CWE-306", "summary": "Any caller can post stock telemetry. There is no device identity, API key, or stock-range validation.", "vulnDesc": "The telemetry handler accepts any JSON body and writes the supplied stock value directly into the inventory record.", "safeDesc": "Require an API key from the environment, compare it in constant time, validate the SKU and stock range, then update.", "vCode": "// no API key, no identity, no range check\nSTOCK_LEVELS.put(sku, stock);", "sCode": "if (!MessageDigest.isEqual(supplied, EXPECTED)) return 401;\nif (stock < 0 || stock > 1000) return 422;\nSTOCK_LEVELS.put(sku, stock);", "evidence": "Vulnerable build: no key → HTTP 200, stock 120 → 0, reorder triggered. Secure build: no key 401; wrong key 401; stock=99999 422; stock stays 120. Valid key + stock=95 → 200, stock=95."}];
+const state = {selected: 1, busy: false, status: {}, outputs: {}, skuLen: 5001, barcode: V.f4.payload, stockInput: 0, apiKey: "", stock: 120};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const flawOf = id => FLAWS.find(f => f.id === id);
+
+function setOut(id, kind, text) {
+  state.outputs[id] = state.outputs[id] || {};
+  state.outputs[id][kind] = text;
+  if (!state.status[id]) state.status[id] = kind;
+  else if (state.status[id] !== kind) state.status[id] = "both";
+}
+
+function renderSidebar() {
+  const list = $("flawList");
+  list.innerHTML = "";
+  FLAWS.forEach(f => {
+    const li = document.createElement("li");
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "flaw-item" + (f.id === state.selected ? " selected" : "");
+    btn.innerHTML = `<span class="flaw-num">${String(f.id).padStart(2,"0")}</span><span><span class="flaw-name">${esc(f.short)}</span><span class="flaw-meta">${esc(f.where)}</span></span><span class="dot ${state.status[f.id] || ""}"></span>`;
+    btn.addEventListener("click", () => { if (!state.busy) selectFlaw(f.id); });
+    li.appendChild(btn);
+    list.appendChild(li);
+  });
+  const compared = FLAWS.filter(f => state.status[f.id] === "both").length;
+  $("progress").textContent = `${compared} / 6 compared`;
+}
+
+function terminalHTML(text) {
+  if (!text) return `<span class="prompt">$</span> <span class="dim">Press a run button.</span>`;
+  return text.split("\n").map((line, i) => {
+    let cls = "";
+    if (/REJECT|401|422/.test(line)) cls = "ok";
+    if (/INJECTED|TIMEOUT|overwritten|FAILED|exhausted|predicted|seed .* matches|reorder=triggered/.test(line)) cls = "bad";
+    if (i === 0 && line.startsWith("$")) return `<span class="prompt">${esc(line)}</span>`;
+    return `<span class="${cls}">${esc(line)}</span>`;
+  }).join("\n");
+}
+
+function updateStatus() {
+  const st = state.status[state.selected] || "";
+  const badge = $("statusBadge");
+  badge.className = "status " + st;
+  badge.textContent = st === "both" ? "COMPARED" : st === "vuln" ? "VULNERABLE REPRODUCED" : st === "safe" ? "SECURE BLOCKED" : "NOT RUN";
+  const out = state.outputs[state.selected] || {};
+  $("vulnTerminal").innerHTML = terminalHTML(out.vuln || "");
+  $("safeTerminal").innerHTML = terminalHTML(out.safe || "");
+  renderSidebar();
+}
+
+function controlsHTML(id) {
+  if (id === 1) {
+    return `<h3>Input for both builds</h3>
+      <div class="control-row"><label for="skuLen">SKU length</label>
+      <select id="skuLen"><option value="5001">5,001 characters (attack)</option><option value="27">27 characters</option><option value="25">25 characters</option><option value="23">23 characters</option><option value="21">21 characters</option><option value="19">19 characters</option></select>
+      <span class="help">Payload = "A" × (length − 1) + "!"</span></div>`;
+  }
+  if (id === 2) {
+    return `<h3>Observed material</h3>
+      <div class="control-row"><span class="label">Observed token1</span><code>${esc(V.f2.token1)}</code></div>
+      <div class="control-row"><span class="label">Observed token2</span><code>${esc(V.f2.token2)}</code></div>
+      <div class="control-row"><span class="label">Attacker search</span><code>± 30 seconds = ${V.f2.safe_attempts} candidate time seeds</code></div>`;
+  }
+  if (id === 3) {
+    return `<h3>Connection pool</h3>
+      <div class="pool" id="pool">
+        <span class="conn" id="conn1"><b>db-conn-1</b> <i>idle</i></span>
+        <span class="conn" id="conn2"><b>db-conn-2</b> <i>idle</i></span>
+        <span class="conn" id="conn3"><b>db-conn-3</b> <i>idle</i></span>
+      </div>
+      <div class="control-row"><span class="help">Five failing queries follow one after another; then one valid query is attempted.</span></div>`;
+  }
+  if (id === 4) {
+    return `<h3>Barcode text</h3>
+      <div class="control-row"><label for="barcodeInput">Text</label>
+      <input id="barcodeInput" type="text" maxlength="100" value="${esc(state.barcode)}">
+      <button class="mini" type="button" data-barcode="12345">valid: 12345</button>
+      <button class="mini" type="button" data-barcode="${esc(V.f4.payload)}">attack payload</button></div>
+      <div class="control-row"><span class="help">The secure build accepts only letters, digits and hyphens, up to 32 characters.</span></div>`;
+  }
+  if (id === 5) {
+    return `<h3>Race window</h3>
+      <div class="steps"><span class="stepk">01 check fixed path</span><span class="stepk">02 attacker swaps the path</span><span class="stepk">03 service opens later</span><span class="stepk">04 victim file overwritten</span></div>
+      <div class="control-row"><span class="label">Victim</span><code>victim_passwd_demo.txt</code><span class="label">Window</span><code>1,000 ms</code></div>`;
+  }
+  if (id === 6) {
+    return `<h3>Telemetry request</h3>
+      <div class="control-row"><label for="stockInput">Stock value</label>
+      <input id="stockInput" type="number" value="${state.stockInput}" min="-99999" max="99999">
+      <label for="apiKey">API key</label><input id="apiKey" type="text" value="${esc(state.apiKey)}" placeholder="(empty = no key)" style="min-width:240px">
+      <span class="help">demo key: <code>apex-demo-telemetry-key-2026</code></span></div>
+      <div class="control-row"><span class="label">Current stock</span><strong id="stockNow">${state.stock}</strong><span class="help">initial stock is 120; changes are simulated only on this page.</span></div>`;
+  }
+  return "";
+}
+
+function bindControls(id) {
+  if (id === 1) {
+    const sel = $("skuLen"); if (sel) { sel.value = String(state.skuLen); sel.addEventListener("change", () => { state.skuLen = Number(sel.value); }); }
+  }
+  if (id === 4) {
+    const input = $("barcodeInput");
+    if (input) {
+      input.addEventListener("input", () => { state.barcode = input.value; });
+      document.querySelectorAll("[data-barcode]").forEach(b => b.addEventListener("click", () => { state.barcode = b.dataset.barcode; input.value = state.barcode; }));
+    }
+  }
+  if (id === 6) {
+    const s = $("stockInput"), k = $("apiKey");
+    if (s) s.addEventListener("input", () => { state.stockInput = Number(s.value); });
+    if (k) k.addEventListener("input", () => { state.apiKey = k.value; });
+  }
+}
+
+function paintPool(idle) {
+  for (let i = 1; i <= 3; i++) {
+    const el = $("conn" + i); if (!el) continue;
+    const busy = i > idle;
+    el.classList.toggle("busy", busy);
+    el.querySelector("i").textContent = busy ? "in use" : "idle";
+  }
+}
+
+function buildOutputs(id, kind) {
+  if (id === 1) {
+    const n = state.skuLen;
+    if (kind === "vuln") {
+      if (n >= 5001) return `$ python src/vulnerable/inventory_search.py "A"×5000 + "!"\ninput_length=${n}\nresult=still running after 2.0 s\nTIMEOUT (killed after 2.0 s)`;
+      const row = V.f1.growth.find(g => g.input_length === n);
+      return `$ python src/vulnerable/inventory_search.py "A"×${n-1} + "!"\nresult=INVALID input_length=${n} elapsed_ms=${row ? row.elapsed_ms : "?"}`;
+    }
+    if (n > 64) return `$ python src/secure/inventory_search.py "A"×5000 + "!"\nresult=INVALID reason=length_exceeds_64 input_length=${n} elapsed_ms=0.0`;
+    return `$ python src/secure/inventory_search.py "A"×${n-1} + "!"\nresult=INVALID input_length=${n} elapsed_ms=0.0`;
+  }
+  if (id === 2) {
+    if (kind === "vuln") return `$ SessionKeyGenerator.exe\ngenerator=rand_srand_time\nobserved_token1=${V.f2.token1}\nobserved_token2=${V.f2.token2}\nattacker: searching seeds around issue time...\nseed ${V.f2.seed} matches token1 after ${V.f2.attempts} attempts\npredicted_token2=${V.f2.predicted}\nprediction_correct=True`;
+    return `$ SessionKeyGenerator.exe (BCryptGenRandom)\ntoken1=${V.f2.safe_token1}\ntoken2=${V.f2.safe_token2}\nattacker: ${V.f2.safe_attempts} time seeds searched\nseed_match_found=${V.f2.safe_match === null ? "None" : V.f2.safe_match}\nprediction_possible=False`;
+  }
+  if (id === 3) {
+    const lines = (kind === "vuln" ? V.f3.vuln : V.f3.safe).slice();
+    return "$ java -cp build/" + kind + " InventoryDAO 5\n" + lines.join("\n");
+  }
+  if (id === 4) {
+    const text = state.barcode;
+    if (kind === "vuln") {
+      let out;
+      if (text.includes("&")) {
+        const parts = text.split("&").map(x => x.trim()).filter(Boolean);
+        const first = parts[0].replace(/\s+/g, " ");
+        const extra = parts.slice(1).map(x => x.replace(/^echo\s+/i, "")).join(" ");
+        out = `result=exit=0 output=LOGISUPPLY-BARCODE ${first}  ${extra}`;
+      } else {
+        out = `result=exit=0 output=LOGISUPPLY-BARCODE ${text}`;
+      }
+      return `$ java -cp build/vulnerable BarcodeService "${text}"\n${out}`;
+    }
+    const ok = /^[A-Za-z0-9-]{1,32}$/.test(text);
+    return `$ java -cp build/secure BarcodeService "${text}"\n` + (ok ? `result=LOGI-BARCODE-${text}` : `result=REJECTED barcode text must match [A-Za-z0-9-]{1,32}`);
+  }
+  if (id === 5) {
+    if (kind === "vuln") return "$ InventoryExport.exe shared/ 1000\nattacker: hard link created at inventory_export.tmp\n" + V.f5.vuln_stdout.join("\n") + `\nvictim_after=sku,stock\\nSKU-001,0 ...\nvictim_overwritten=${V.f5.victim_overwritten}`;
+    return "$ InventoryExport.exe private-exports/\n" + V.f5.safe_stdout.join("\n") + `\nvictim_intact=${V.f5.victim_intact}`;
+  }
+  if (id === 6) {
+    const stock = state.stockInput;
+    const key = state.apiKey;
+    const before = 120;
+    if (kind === "vuln") {
+      return `$ curl -X POST /iot/v1/telemetry  (no credentials)\n{"sku":"SKU-001","stock":${stock}}\nbefore: stock=${before}\nHTTP 200  accepted sku=SKU-001 stock=${stock}${stock === 0 ? " reorder=triggered" : ""}\nafter: stock=${stock}`;
+    }
+    let status, body;
+    if (!key) { status = 401; body = "unauthorized"; }
+    else if (key !== "apex-demo-telemetry-key-2026") { status = 401; body = "unauthorized"; }
+    else if (stock < 0 || stock > 1000) { status = 422; body = "invalid telemetry"; }
+    else { status = 200; body = `accepted sku=SKU-001 stock=${stock}`; }
+    return `$ curl -X POST /iot/v1/telemetry  (X-API-Key: ${key || "(none)"})\n{"sku":"SKU-001","stock":${stock}}\nbefore: stock=${before}\nHTTP ${status}  ${body}\nafter: stock=${status === 200 ? stock : before}`;
+  }
+  return "";
+}
+
+function runCurrent(kind) {
+  const id = state.selected;
+  if (state.busy) return;
+  if (id === 3) {
+    const text = (kind === "vuln" ? V.f3.vuln : V.f3.safe).join("\n");
+    const matches = [...text.matchAll(/idle=(\d)\/3/g)];
+    paintPool(matches.length ? Number(matches[matches.length - 1][1]) : 3);
+  }
+  const text = buildOutputs(id, kind);
+  setOut(id, kind, text);
+  updateStatus();
+  if (id === 6) { const sn = $("stockNow"); if (sn) sn.textContent = "120"; }
+}
+
+function selectFlaw(id) {
+  state.selected = id;
+  const f = flawOf(id);
+  $("flawKicker").textContent = `FLAW ${String(f.id).padStart(2, "0")} · ${f.where} · ${f.cwe}`;
+  $("flawTitle").textContent = f.title;
+  $("flawSummary").textContent = f.summary;
+  $("vulnDesc").textContent = f.vulnDesc;
+  $("safeDesc").textContent = f.safeDesc;
+  $("vulnCode").textContent = f.vCode;
+  $("safeCode").textContent = f.sCode;
+  $("evidenceText").textContent = f.evidence;
+  $("interactive").innerHTML = controlsHTML(id);
+  bindControls(id);
+  if (id === 3) paintPool(3);
+  updateStatus();
+}
+
+async function runAll() {
+  if (state.busy) return;
+  state.busy = true;
+  const btn = $("runAll"); btn.disabled = true; btn.textContent = "Running all six ...";
+  for (const f of FLAWS) {
+    selectFlaw(f.id);
+    await sleep(280);
+    runCurrent("vuln");
+    await sleep(650);
+    runCurrent("safe");
+    await sleep(800);
+  }
+  state.busy = false;
+  btn.disabled = false; btn.textContent = "Run all six";
+}
+
+function resetAll() {
+  if (state.busy) return;
+  state.status = {}; state.outputs = {};
+  state.skuLen = 5001; state.barcode = V.f4.payload;
+  state.stockInput = 0; state.apiKey = ""; state.stock = 120;
+  selectFlaw(1);
+}
+
+function resetCurrent() {
+  if (state.busy) return;
+  delete state.status[state.selected]; delete state.outputs[state.selected];
+  if (state.selected === 6) state.stock = 120;
+  selectFlaw(state.selected);
+}
+
+window.demo = {selectFlaw, runCurrent, runAll, resetAll, resetCurrent, state, V, FLAWS};
+$("runAll").addEventListener("click", runAll);
+$("resetAll").addEventListener("click", resetAll);
+$("runVuln").addEventListener("click", () => runCurrent("vuln"));
+$("runSafe").addEventListener("click", () => runCurrent("safe"));
+selectFlaw(1);
+</script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "project": "TTTN3133 Group Project - Case 5 LogiSupply (Group APEX)",
-  "generated_at": "2026-12-14T22:22:08",
+  "generated_at": "2026-12-14T23:22:13",
   "environment": {
     "os": "nt",
     "platform": "win32",
@@ -19,27 +19,27 @@
         {
           "prefix_length": 18,
           "input_length": 19,
-          "elapsed_ms": 6.8
+          "elapsed_ms": 6.6
         },
         {
           "prefix_length": 20,
           "input_length": 21,
-          "elapsed_ms": 25.3
+          "elapsed_ms": 26.1
         },
         {
           "prefix_length": 22,
           "input_length": 23,
-          "elapsed_ms": 102.6
+          "elapsed_ms": 99.8
         },
         {
           "prefix_length": 24,
           "input_length": 25,
-          "elapsed_ms": 412.1
+          "elapsed_ms": 397.0
         },
         {
           "prefix_length": 26,
           "input_length": 27,
-          "elapsed_ms": 1624.0
+          "elapsed_ms": 1561.4
         }
       ],
       "vulnerable": {
@@ -58,16 +58,16 @@
       "component": "SessionKeyGenerator.cpp",
       "test": "Recover the seed from one observed token, then predict the next token; repeat against the CSPRNG build.",
       "vulnerable": {
-        "observed_token1": "0000303f0000144400000cfb000037b2",
-        "observed_token2": "00002f6b00007d5400005e5300005d53",
-        "seed_recovered": 1797258125,
+        "observed_token1": "00005e3b000053a9000038cd00006408",
+        "observed_token2": "0000119300007da9000013f500005759",
+        "seed_recovered": 1797261730,
         "seed_space_search_attempts": 31,
-        "predicted_token2": "00002f6b00007d5400005e5300005d53",
+        "predicted_token2": "0000119300007da9000013f500005759",
         "prediction_correct": true
       },
       "secure": {
-        "token1": "f06868c3ead20fc977d2ec872049e869",
-        "token2": "30fac90a49ab143aec20d5d2f0dec918",
+        "token1": "f28d97b989583c817387acf52314f36f",
+        "token2": "f1d883bc2c8486c2da033780047956fc",
         "weak_generator_seed_search_attempts": 61,
         "seed_match_found": null,
         "prediction_possible": false
@@ -121,8 +121,8 @@
         "victim_overwritten": true
       },
       "secure": {
-        "stdout": "phase=created file=inventory-export-8745f592df6e4342.tmp bytes=41 method=CREATE_NEW+random-name",
-        "created_file": "inventory-export-8745f592df6e4342.tmp",
+        "stdout": "phase=created file=inventory-export-23922aa3a85677cb.tmp bytes=41 method=CREATE_NEW+random-name",
+        "created_file": "inventory-export-23922aa3a85677cb.tmp",
         "created_content": "sku,stock\nSKU-001,0\nSKU-002,17\nSKU-003,4\n",
         "link_error": null,
         "victim_intact": true,
@@ -149,7 +149,7 @@
           "status": 200,
           "body": "stock=0"
         },
-        "server_stdout": "listening=41511 auth=none\ntelemetry accepted sku=SKU-001 stock=0 reorder=triggered"
+        "server_stdout": "listening=51332 auth=none\ntelemetry accepted sku=SKU-001 stock=0 reorder=triggered"
       },
       "secure": {
         "server_ready": true,
@@ -181,7 +181,7 @@
           "status": 200,
           "body": "stock=95"
         },
-        "server_stdout": "listening=41518 auth=api-key\ntelemetry rejected reason=missing_or_invalid_api_key\ntelemetry rejected reason=missing_or_invalid_api_key\ntelemetry accepted sku=SKU-001 stock=95"
+        "server_stdout": "listening=51339 auth=api-key\ntelemetry rejected reason=missing_or_invalid_api_key\ntelemetry rejected reason=missing_or_invalid_api_key\ntelemetry accepted sku=SKU-001 stock=95"
       },
       "verdict": "REPRODUCED: unauthenticated telemetry overwrote stock to 0 and triggered reorder; secure endpoint rejected missing/wrong key and out-of-range value, then accepted the valid key."
     }
