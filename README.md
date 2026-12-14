@@ -2,6 +2,9 @@
 
 **TTTN3133 Secure Programming · Group Project · Group APEX · Case Study 5**
 
+**Public HTML overview:** https://julian0771.github.io/TTTN3133-Case5-LogiSupply-APEX/  
+**GitHub repository:** https://github.com/Julian0771/TTTN3133-Case5-LogiSupply-APEX
+
 This repository contains a minimal, runnable reconstruction of the six flaws in Case Study 5
 (LogiSupply Global IoT Supply Chain & Warehouse Vault), together with their secure refactors, a
 reproduction harness, measured evidence, and a Semgrep SAST audit.
