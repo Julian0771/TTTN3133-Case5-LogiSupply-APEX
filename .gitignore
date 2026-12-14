@@ -1,0 +1,10 @@
+build/
+demo-temp/
+__pycache__/
+*.pyc
+.zig-cache/
+.pytest_cache/
+results/console-latest.txt
+sast/test-targets.txt
+sast/debug-stderr.txt
+sast/*.stderr.txt

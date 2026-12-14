@@ -1,0 +1,102 @@
+{
+  "tool": "semgrep-core version: 1.123.0",
+  "rules": "sast/rules.yml",
+  "generated_at": "2026-12-14T22:24:40",
+  "vulnerable": {
+    "total": 13,
+    "rules": [
+      {
+        "rule": "logisupply-cpp-predictable-temp-file",
+        "count": 1,
+        "verdict": "TP",
+        "mapping": "Flaw 5 - TOCTOU temp file",
+        "locations": [
+          "src\\vulnerable\\InventoryExport.cpp:21"
+        ]
+      },
+      {
+        "rule": "logisupply-cpp-weak-prng",
+        "count": 2,
+        "verdict": "TP",
+        "mapping": "Flaw 2 - Weak PRNG",
+        "locations": [
+          "src\\vulnerable\\SessionKeyGenerator.cpp:15",
+          "src\\vulnerable\\SessionKeyGenerator.cpp:26"
+        ]
+      },
+      {
+        "rule": "logisupply-java-command-injection",
+        "count": 1,
+        "verdict": "TP",
+        "mapping": "Flaw 4 - Command injection",
+        "locations": [
+          "src\\vulnerable\\BarcodeService.java:12"
+        ]
+      },
+      {
+        "rule": "logisupply-java-console-output-review",
+        "count": 8,
+        "verdict": "FP/INFO",
+        "mapping": "Informational review only",
+        "locations": [
+          "src\\vulnerable\\BarcodeService.java:28",
+          "src\\vulnerable\\BarcodeService.java:32",
+          "src\\vulnerable\\BarcodeService.java:34",
+          "src\\vulnerable\\InventoryDAO.java:70",
+          "src\\vulnerable\\InventoryDAO.java:76",
+          "src\\vulnerable\\InventoryDAO.java:79",
+          "src\\vulnerable\\TelemetryServer.java:34",
+          "src\\vulnerable\\TelemetryServer.java:62"
+        ]
+      },
+      {
+        "rule": "logisupply-python-redos-nested-quantifier",
+        "count": 1,
+        "verdict": "TP",
+        "mapping": "Flaw 1 - ReDoS",
+        "locations": [
+          "src\\vulnerable\\inventory_search.py:15"
+        ]
+      }
+    ],
+    "targets": [
+      "src/vulnerable/BarcodeService.java",
+      "src/vulnerable/inventory_search.py",
+      "src/vulnerable/InventoryDAO.java",
+      "src/vulnerable/InventoryExport.cpp",
+      "src/vulnerable/SessionKeyGenerator.cpp",
+      "src/vulnerable/TelemetryServer.java"
+    ]
+  },
+  "secure": {
+    "total": 10,
+    "rules": [
+      {
+        "rule": "logisupply-java-console-output-review",
+        "count": 10,
+        "verdict": "FP/INFO",
+        "mapping": "Informational review only",
+        "locations": [
+          "src\\secure\\BarcodeService.java:24",
+          "src\\secure\\BarcodeService.java:28",
+          "src\\secure\\BarcodeService.java:30",
+          "src\\secure\\InventoryDAO.java:88",
+          "src\\secure\\InventoryDAO.java:94",
+          "src\\secure\\InventoryDAO.java:97",
+          "src\\secure\\TelemetryServer.java:33",
+          "src\\secure\\TelemetryServer.java:45",
+          "src\\secure\\TelemetryServer.java:63",
+          "src\\secure\\TelemetryServer.java:93"
+        ]
+      }
+    ],
+    "targets": [
+      "src/secure/BarcodeService.java",
+      "src/secure/inventory_search.py",
+      "src/secure/InventoryDAO.java",
+      "src/secure/InventoryExport.cpp",
+      "src/secure/SessionKeyGenerator.cpp",
+      "src/secure/TelemetryServer.java"
+    ]
+  }
+}

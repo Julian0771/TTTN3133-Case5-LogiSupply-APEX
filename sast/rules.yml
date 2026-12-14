@@ -1,0 +1,95 @@
+rules:
+  - id: logisupply-java-command-injection
+    languages: [java]
+    severity: ERROR
+    message: >-
+      OS command execution is reachable from application code. Review every
+      argument for command injection (CWE-78).
+    metadata:
+      cwe: ["CWE-78"]
+      owasp: ["A03:2021 - Injection"]
+      flaw: "Flaw 4"
+    pattern-either:
+      - pattern: Runtime.getRuntime().exec(...)
+      - pattern: new ProcessBuilder(...)
+
+  - id: logisupply-java-weak-prng
+    languages: [java]
+    severity: WARNING
+    message: >-
+      Use of java.util.Random or Math.random for security-sensitive values.
+      Use SecureRandom instead (CWE-338).
+    metadata:
+      cwe: ["CWE-338"]
+      owasp: ["A02:2021 - Cryptographic Failures"]
+    pattern-either:
+      - pattern: new java.util.Random(...)
+      - pattern: new Random(...)
+      - pattern: Math.random()
+
+  - id: logisupply-java-hardcoded-secret
+    languages: [java]
+    severity: ERROR
+    message: >-
+      A string literal is assigned to a variable whose name suggests a secret.
+      Move secrets to a secret manager or environment variable (CWE-798).
+    metadata:
+      cwe: ["CWE-798"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+    patterns:
+      - pattern: $NAME = "...";
+      - metavariable-regex:
+          metavariable: $NAME
+          regex: "(?i).*(secret|password|api_?key|token).*"
+
+  - id: logisupply-java-console-output-review
+    languages: [java]
+    severity: INFO
+    message: >-
+      Console output in application code. Review whether sensitive values are
+      being written to logs (CWE-532). Informational review rule.
+    metadata:
+      cwe: ["CWE-532"]
+    pattern-either:
+      - pattern: System.out.println(...)
+      - pattern: System.err.println(...)
+
+  - id: logisupply-python-redos-nested-quantifier
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Nested quantifier in a regular expression can cause catastrophic
+      backtracking on attacker-controlled input (CWE-1333).
+    metadata:
+      cwe: ["CWE-1333"]
+      owasp: ["A05:2021 - Security Misconfiguration"]
+      flaw: "Flaw 1"
+    pattern-regex: 're\.compile\(r"\^\(\[a-zA-Z0-9\]\+\)\+\$"\)'
+
+  - id: logisupply-cpp-weak-prng
+    languages: [cpp]
+    severity: WARNING
+    message: >-
+      rand()/srand() are statistical PRNGs and are predictable for session
+      tokens. Use an operating-system CSPRNG (CWE-338).
+    metadata:
+      cwe: ["CWE-338"]
+      owasp: ["A02:2021 - Cryptographic Failures"]
+      flaw: "Flaw 2"
+    pattern-either:
+      - pattern: srand(...)
+      - pattern: std::srand(...)
+      - pattern: rand()
+      - pattern: std::rand()
+
+  - id: logisupply-cpp-predictable-temp-file
+    languages: [cpp]
+    severity: ERROR
+    message: >-
+      Predictable temporary-file path in a shared directory. A check followed
+      by a later open creates a TOCTOU window (CWE-367, CWE-377).
+    metadata:
+      cwe: ["CWE-367", "CWE-377"]
+      owasp: ["A04:2021 - Insecure Design"]
+      flaw: "Flaw 5"
+    pattern-regex: 'inventory_export\.tmp'
