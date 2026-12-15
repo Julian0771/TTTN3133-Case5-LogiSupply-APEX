@@ -110,14 +110,20 @@ authorisation semantics that the pattern rules do not detect.
   preliminary measurements the Java 21 engine optimised this simple nested pattern and did not
   reproduce the blow-up; the unrolled pattern and length cap are language-independent.
 - The Flaw 3 experiment uses a bounded connection-pool simulator so that exhaustion is deterministic.
-- The Flaw 5 experiment uses a Windows hard link as the local equivalent of the POSIX symlink.
+- The Flaw 4 secure demo returns validated barcode text as simulated output; it does not generate a
+  barcode image, and the harness is a command-line reproduction of the API input logic, not an HTTP
+  service.
+- The Flaw 5 experiment uses a Windows hard link to a synthetic victim file to reproduce a similar
+  overwrite impact to the POSIX symlink scenario; it is not a symbolic-link mechanism. The demo
+  directory is not ACL-hardened.
 - The Flaw 6 secure endpoint uses one shared demonstration API key supplied through the
-  `LOGI_API_KEY` environment variable. A production deployment needs per-device credentials, TLS or
-  mTLS, replay protection and an audit pipeline.
+  `LOGI_API_KEY` environment variable and extracts fields with regular expressions. It does not
+  implement per-device identity or full JSON schema validation. A production deployment needs
+  per-device credentials, a real JSON parser, TLS/mTLS, replay protection and an audit pipeline.
 - The demo is confined to synthetic data on the loopback interface; no real system was tested.
 
 ## Deliverables
 
 The project root holds the English report (`report/`), the 12-slide deck (`slides/`), the slide-by-slide
-speaker script (`script/`), and the HTML overview (`web/`). PDF copies of the report, slides and
-script are also included in `docs/`.
+speaker script (`script/`), the live demo script (`script/`), and the interactive HTML demo (`web/`).
+PDF copies of the report, slides and scripts are also included in `docs/`.

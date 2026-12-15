@@ -6,8 +6,9 @@
 #include <string>
 
 // LogiSupply Case 5 - Flaw 5 (Temp file race / TOCTOU), SECURE version.
-// The export goes to a random, unpredictable name and is created atomically
-// with CREATE_NEW. An existing file or link can never be followed.
+// The export goes to a random, unpredictable name in a dedicated export
+// directory and is created atomically with CREATE_NEW. An existing file or
+// link can never be followed. Directory ACL hardening is a deployment step.
 
 static bool randomHex(std::string& out) {
     unsigned char buffer[8];
@@ -27,11 +28,11 @@ static bool randomHex(std::string& out) {
 
 int main(int argc, char** argv) {
     if (argc < 2) {
-        std::cerr << "usage: InventoryExport <private-dir>" << std::endl;
+        std::cerr << "usage: InventoryExport <export-dir>" << std::endl;
         return 2;
     }
-    std::filesystem::path privateDir = argv[1];
-    std::filesystem::create_directories(privateDir);
+    std::filesystem::path exportDir = argv[1];
+    std::filesystem::create_directories(exportDir);
 
     HANDLE handle = INVALID_HANDLE_VALUE;
     std::string fileName;
@@ -42,7 +43,7 @@ int main(int argc, char** argv) {
             return 5;
         }
         fileName = "inventory-export-" + suffix + ".tmp";
-        std::filesystem::path candidate = privateDir / fileName;
+        std::filesystem::path candidate = exportDir / fileName;
         handle = CreateFileA(candidate.string().c_str(), GENERIC_WRITE, 0, nullptr,
                              CREATE_NEW, FILE_ATTRIBUTE_NORMAL, nullptr);
         if (handle != INVALID_HANDLE_VALUE) {

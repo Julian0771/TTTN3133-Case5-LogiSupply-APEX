@@ -310,7 +310,7 @@ def scenario_command_injection() -> dict:
             "valid_input_stdout": s_valid["stdout"],
         },
         "verdict": (
-            "REPRODUCED: injected echo ran through the shell; secure version rejected metacharacters and accepted a valid SKU."
+            "REPRODUCED: injected echo ran through the shell; secure version rejected metacharacters and returned simulated barcode text for valid input."
             if injected and rejected
             else "UNEXPECTED - inspect raw output"
         ),
@@ -320,7 +320,7 @@ def scenario_command_injection() -> dict:
 # --------------------------------------------------------------------------- 5
 def scenario_toctou() -> dict:
     shared = SCRATCH / "shared"
-    private = SCRATCH / "private-exports"
+    export_dir = SCRATCH / "exports"
     victim = SCRATCH / "victim_passwd_demo.txt"
     target = shared / "inventory_export.tmp"
     original = "root:5f4dcc3b5aa765d61d8327deb882cf99:0:0:root:/root:/bin/sh\n"
@@ -329,7 +329,7 @@ def scenario_toctou() -> dict:
         if path.exists():
             path.unlink()
     shared.mkdir(parents=True, exist_ok=True)
-    private.mkdir(parents=True, exist_ok=True)
+    export_dir.mkdir(parents=True, exist_ok=True)
 
     victim.write_text(original, encoding="utf-8")
     proc = subprocess.Popen(
@@ -358,11 +358,11 @@ def scenario_toctou() -> dict:
     # Secure run: attacker pre-creates the old predictable link; secure code must ignore it.
     victim.write_text(original, encoding="utf-8")
     os.link(victim, target)
-    secure_run = run([str(BUILD / "secure" / "InventoryExport.exe"), str(private)], timeout=10)
+    secure_run = run([str(BUILD / "secure" / "InventoryExport.exe"), str(export_dir)], timeout=10)
     victim_after_secure = victim.read_text(encoding="utf-8", errors="replace")
     file_match = re.search(r"file=(\S+)", secure_run["stdout"])
     created_file = file_match.group(1) if file_match else None
-    created_path = private / created_file if created_file else None
+    created_path = export_dir / created_file if created_file else None
     created_content = ""
     if created_path and created_path.exists():
         created_content = created_path.read_text(encoding="utf-8", errors="replace")
@@ -374,7 +374,7 @@ def scenario_toctou() -> dict:
         "id": 5,
         "title": "Temporary-file race condition (TOCTOU)",
         "component": "InventoryExport.cpp",
-        "test": "Attacker swaps /tmp/inventory_export.tmp for a hard link to victim_passwd_demo.txt during the check-use window.",
+        "test": "Attacker swaps /tmp/inventory_export.tmp for a hard link to the synthetic victim_passwd_demo.txt during the check-use window.",
         "race_window_ms": 1000,
         "link_error": link_error,
         "vulnerable": {
@@ -393,7 +393,7 @@ def scenario_toctou() -> dict:
             "victim_after": victim_after_secure,
         },
         "verdict": (
-            "REPRODUCED: victim file overwritten through the hard link; secure version used CREATE_NEW + random name and left the victim intact."
+            "REPRODUCED: synthetic victim file overwritten through the hard link; secure version used CREATE_NEW + random name and left the victim intact."
             if overwritten and victim_after_secure == original and link_error is None
             else "UNEXPECTED - inspect raw output"
         ),

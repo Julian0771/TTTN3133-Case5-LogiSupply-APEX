@@ -4,9 +4,10 @@ import java.util.regex.Pattern;
  * LogiSupply Case 5 - Flaw 4 (Command injection in barcodes), SECURE version.
  *
  * 1. Input is validated against a strict allowlist.
- * 2. No shell is used. The barcode is rendered in-process, so metacharacters
- *    can never be interpreted as commands. If an external renderer is needed,
- *    call it through ProcessBuilder with a fixed executable and separate argv.
+ * 2. No shell is used. The validated text is returned as simulated output;
+ *    this demo does not generate a barcode image. If an external renderer is
+ *    needed, call it through ProcessBuilder with a fixed executable and
+ *    separate argv.
  */
 public class BarcodeService {
 

@@ -18,12 +18,12 @@ Python 3.12.14 | Java C:\Program Files\Eclipse Adoptium\jdk-21.0.6.7-hotspot\bin
   test    : Five failing queries followed by one valid query on a pool with 3 connections.
 
 [4/6 Command injection]
-  verdict : REPRODUCED: injected echo ran through the shell; secure version rejected metacharacters and accepted a valid SKU.
+  verdict : REPRODUCED: injected echo ran through the shell; secure version rejected metacharacters and returned simulated barcode text for valid input.
   test    : Barcode text = 12345 & echo INJECTED_BY_ATTACKER
 
 [5/6 TOCTOU temp file]
-  verdict : REPRODUCED: victim file overwritten through the hard link; secure version used CREATE_NEW + random name and left the victim intact.
-  test    : Attacker swaps /tmp/inventory_export.tmp for a hard link to victim_passwd_demo.txt during the check-use window.
+  verdict : REPRODUCED: synthetic victim file overwritten through the hard link; secure version used CREATE_NEW + random name and left the victim intact.
+  test    : Attacker swaps /tmp/inventory_export.tmp for a hard link to the synthetic victim_passwd_demo.txt during the check-use window.
 
 [6/6 IoT authentication]
   verdict : REPRODUCED: unauthenticated telemetry overwrote stock to 0 and triggered reorder; secure endpoint rejected missing/wrong key and out-of-range value, then accepted the valid key.

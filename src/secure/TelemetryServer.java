@@ -16,7 +16,11 @@ import java.util.regex.Pattern;
  * 1. Every telemetry request must carry the X-API-Key header, compared in
  *    constant time with a secret read from the environment (never hardcoded).
  * 2. Payload size, SKU, and stock range are validated before a state change.
- * 3. In production the endpoint also runs behind TLS/mTLS and per-device keys.
+ *    Fields are extracted with regular expressions; this minimal demo is not
+ *    a full JSON parser.
+ * 3. The shared API key authenticates the request holder but does not identify
+ *    a specific device. TLS/mTLS, per-device keys, replay protection and audit
+ *    logging are production recommendations, not implemented in this demo.
  */
 public class TelemetryServer {
 
