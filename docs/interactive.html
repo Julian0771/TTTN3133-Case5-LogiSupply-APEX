@@ -81,27 +81,23 @@ code{font-family:Consolas,monospace;font-size:.92em;background:#f1ece2;padding:1
 .stepk{font:11px Consolas,monospace;border:1px solid var(--rule);background:#fff;padding:5px 8px}
 .evidence{margin-top:15px;border-left:4px solid var(--red);background:#fff;padding:11px 14px;color:var(--muted);font-size:12.5px;line-height:1.45}
 .evidence b{display:block;font:700 10px/1.3 Consolas,monospace;letter-spacing:.1em;color:var(--red);margin-bottom:3px}
-.watch-row{margin-top:10px}
-.watch-link{font:700 12px/1.4 Consolas,monospace;color:var(--red);text-decoration:none}
-.watch-link:hover{text-decoration:underline}
 .top-actions a.btn{text-decoration:none;display:inline-flex;align-items:center}
-.videos{max-width:1380px;margin:6px auto 0;padding:0 24px 38px}
-.videos-head{border-top:1px solid var(--ink);padding-top:24px}
-.videos-head h2{font:700 34px/1.08 Georgia,"Times New Roman",serif;margin:7px 0 8px;letter-spacing:-.01em}
-.videos-head p{color:var(--muted);max-width:900px;margin:0;font-size:14px}
-.video-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:22px}
-.video-card{border:1px solid var(--rule);background:#fff;padding:16px 16px 14px;scroll-margin-top:16px}
-.video-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
-.video-dur{font:11px/1.4 Consolas,monospace;color:var(--muted);white-space:nowrap}
-.video-card h3{font:700 25px/1.15 Georgia,"Times New Roman",serif;margin:7px 0 2px}
-.video-title{font-size:13px;color:var(--muted);margin:0 0 10px}
-.video-card video{display:block;width:100%;height:auto;background:var(--dark);border:1px solid var(--rule)}
-.video-note{font-size:11.5px;color:var(--muted);margin:8px 0 0;line-height:1.45}
+.flaw-media{margin-top:16px;border-top:1px solid var(--ink);padding-top:14px;scroll-margin-top:14px}
+.fm-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.fm-title{font:700 20px/1.2 Georgia,"Times New Roman",serif}
+.fm-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.fm-card{border:1px solid var(--rule);background:#fff;padding:12px 12px 10px;min-width:0}
+.fm-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:7px}
+.fm-kind{font:700 10px/1.3 Consolas,monospace;letter-spacing:.08em;color:var(--red);white-space:nowrap}
+.fm-kind.code{color:var(--green)}
+.fm-meta{font:11px/1.4 Consolas,monospace;color:var(--muted);white-space:nowrap}
+.fm-card video{display:block;width:100%;height:auto;background:var(--dark);border:1px solid var(--rule)}
+.fm-note{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.4}
 footer{max-width:1380px;margin:0 auto;padding:0 24px 34px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:var(--muted);font:11px/1.5 Consolas,monospace}
 footer a{color:var(--red);text-decoration:none}
 footer a:hover{text-decoration:underline}
-@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{position:static}.grid-two{grid-template-columns:1fr}.stage-head h2{font-size:24px}.video-grid{grid-template-columns:1fr}}
-@media(max-width:560px){.topbar h1{font-size:28px}.topbar{padding:16px 15px}.app{padding:0 15px 25px}.note{padding:10px 15px 0}.grid-two{grid-template-columns:1fr}.videos{padding:0 15px 25px}.videos-head h2{font-size:27px}footer{padding:0 15px 25px}}
+@media(max-width:950px){.app{grid-template-columns:1fr}.sidebar{position:static}.grid-two{grid-template-columns:1fr}.stage-head h2{font-size:24px}.fm-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.topbar h1{font-size:28px}.topbar{padding:16px 15px}.app{padding:0 15px 25px}.note{padding:10px 15px 0}.grid-two{grid-template-columns:1fr}footer{padding:0 15px 25px}}
 </style>
 </head>
 <body id="top">
@@ -112,7 +108,7 @@ footer a:hover{text-decoration:underline}
     <p class="sub">Case Study 5 · Six flaws · Vulnerable build vs. secure refactor. Choose a flaw, run both sides, and compare the measurement.</p>
   </div>
   <div class="top-actions">
-    <a class="btn" href="#videos">Watch 6 videos ↓</a>
+    <a class="btn" href="#flawMedia">Videos for this flaw ↓</a>
     <button class="btn primary" id="runAll" type="button">Run all six</button>
     <button class="btn" id="resetAll" type="button">Reset all</button>
   </div>
@@ -149,24 +145,26 @@ footer a:hover{text-decoration:underline}
     </div>
     <div class="interactive" id="interactive"></div>
     <div class="evidence"><b>MEASURED EVIDENCE · THIS FLAW</b><span id="evidenceText"></span></div>
-    <div class="watch-row"><a class="watch-link" id="watchLink" href="#videos">▶ Watch the separate demo video for this flaw</a></div>
+    <div class="flaw-media" id="flawMedia" aria-label="Videos for this flaw">
+      <div class="fm-head">
+        <div class="kicker" id="mediaKicker">FLAW 01 · WATCH THIS FLAW</div>
+        <div class="fm-title">Demo video &amp; code walkthrough for this flaw</div>
+      </div>
+      <div class="fm-grid">
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-kind">DEMO VIDEO</span><span class="fm-meta" id="demoMeta"></span></div>
+          <video id="demoVideo" controls preload="metadata" playsinline></video>
+          <div class="fm-note">Runs the same input through the vulnerable and secure builds, then shows the measured evidence.</div>
+        </div>
+        <div class="fm-card">
+          <div class="fm-top"><span class="fm-kind code">CODE WALKTHROUGH</span><span class="fm-meta" id="codeMeta"></span></div>
+          <video id="codeVideo" controls preload="metadata" playsinline></video>
+          <div class="fm-note">Vulnerable source → secure source, line by line, with the changing lines highlighted.</div>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
-<section class="videos" id="videos" aria-label="Six separate demo videos">
-  <div class="videos-head">
-    <div class="kicker">SIX SEPARATE DEMO VIDEOS · ENGLISH NARRATION + BURNED-IN SUBTITLES</div>
-    <h2>Watch each flaw on its own</h2>
-    <p>Each clip runs the same input through the vulnerable build and the secure build, then shows the measured evidence. Flaw 01 plays at 0.8×; Flaws 02–06 play at 0.9×.</p>
-  </div>
-  <div class="video-grid">
-<article class="video-card" id="video-1"><div class="video-top"><span class="kicker">FLAW 01 / 06</span><span class="video-dur">0:51 &nbsp;·&nbsp; 0.8× speed</span></div><h3>A pattern that never stops</h3><p class="video-title">ReDoS in inventory search</p><video controls preload="metadata" playsinline poster="videos/posters/Flaw01_ReDoS.jpg"><source src="videos/TTTN3133_LogiSupply_Demo_Flaw01_ReDoS.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="videos/TTTN3133_LogiSupply_Demo_Flaw01_ReDoS.mp4">Download this demo video</a>.</video><p class="video-note">Vulnerable build → secure build → measured evidence. English narration, burned-in English subtitles.</p></article>
-<article class="video-card" id="video-2"><div class="video-top"><span class="kicker">FLAW 02 / 06</span><span class="video-dur">0:52 &nbsp;·&nbsp; 0.9× speed</span></div><h3>The clock is not a secret</h3><p class="video-title">Weak PRNG for session keys</p><video controls preload="metadata" playsinline poster="videos/posters/Flaw02_Weak_PRNG.jpg"><source src="videos/TTTN3133_LogiSupply_Demo_Flaw02_Weak_PRNG.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="videos/TTTN3133_LogiSupply_Demo_Flaw02_Weak_PRNG.mp4">Download this demo video</a>.</video><p class="video-note">Vulnerable build → secure build → measured evidence. English narration, burned-in English subtitles.</p></article>
-<article class="video-card" id="video-3"><div class="video-top"><span class="kicker">FLAW 03 / 06</span><span class="video-dur">0:46 &nbsp;·&nbsp; 0.9× speed</span></div><h3>Errors that never give the connection back</h3><p class="video-title">Resource leak in the DAO</p><video controls preload="metadata" playsinline poster="videos/posters/Flaw03_Resource_Leak.jpg"><source src="videos/TTTN3133_LogiSupply_Demo_Flaw03_Resource_Leak.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="videos/TTTN3133_LogiSupply_Demo_Flaw03_Resource_Leak.mp4">Download this demo video</a>.</video><p class="video-note">Vulnerable build → secure build → measured evidence. English narration, burned-in English subtitles.</p></article>
-<article class="video-card" id="video-4"><div class="video-top"><span class="kicker">FLAW 04 / 06</span><span class="video-dur">1:01 &nbsp;·&nbsp; 0.9× speed</span></div><h3>A barcode that is also a command</h3><p class="video-title">Command Injection in Barcodes</p><video controls preload="metadata" playsinline poster="videos/posters/Flaw04_Command_Injection.jpg"><source src="videos/TTTN3133_LogiSupply_Demo_Flaw04_Command_Injection.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="videos/TTTN3133_LogiSupply_Demo_Flaw04_Command_Injection.mp4">Download this demo video</a>.</video><p class="video-note">Vulnerable build → secure build → measured evidence. English narration, burned-in English subtitles.</p></article>
-<article class="video-card" id="video-5"><div class="video-top"><span class="kicker">FLAW 05 / 06</span><span class="video-dur">0:55 &nbsp;·&nbsp; 0.9× speed</span></div><h3>The file changed between check and open</h3><p class="video-title">Temporary-File Race Condition</p><video controls preload="metadata" playsinline poster="videos/posters/Flaw05_TOCTOU.jpg"><source src="videos/TTTN3133_LogiSupply_Demo_Flaw05_TOCTOU.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="videos/TTTN3133_LogiSupply_Demo_Flaw05_TOCTOU.mp4">Download this demo video</a>.</video><p class="video-note">Vulnerable build → secure build → measured evidence. English narration, burned-in English subtitles.</p></article>
-<article class="video-card" id="video-6"><div class="video-top"><span class="kicker">FLAW 06 / 06</span><span class="video-dur">1:04 &nbsp;·&nbsp; 0.9× speed</span></div><h3>Anyone can rewrite the stock</h3><p class="video-title">Unauthenticated IoT Telemetry</p><video controls preload="metadata" playsinline poster="videos/posters/Flaw06_IoT_Telemetry.jpg"><source src="videos/TTTN3133_LogiSupply_Demo_Flaw06_IoT_Telemetry.mp4" type="video/mp4">Your browser does not support HTML5 video. <a href="videos/TTTN3133_LogiSupply_Demo_Flaw06_IoT_Telemetry.mp4">Download this demo video</a>.</video><p class="video-note">Vulnerable build → secure build → measured evidence. English narration, burned-in English subtitles.</p></article>
-  </div>
-</section>
 <footer>
   <span>TTTN3133 · Group APEX · Case Study 5 · LogiSupply</span>
   <span><a href="#top">Back to top ↑</a> · <a href="TTTN3133_GroupProject_APEX_Report.pdf">Report PDF</a> · <a href="https://github.com/Julian0771/TTTN3133-Case5-LogiSupply-APEX">GitHub repository</a></span>
@@ -174,6 +172,7 @@ footer a:hover{text-decoration:underline}
 <script>
 const V = {"f1": {"growth": [{"prefix_length": 18, "input_length": 19, "elapsed_ms": 6.4}, {"prefix_length": 20, "input_length": 21, "elapsed_ms": 26.1}, {"prefix_length": 22, "input_length": 23, "elapsed_ms": 108.4}, {"prefix_length": 24, "input_length": 25, "elapsed_ms": 406.5}, {"prefix_length": 26, "input_length": 27, "elapsed_ms": 1615.8}], "secure_reject": "result=INVALID reason=length_exceeds_64 input_length=5001 elapsed_ms=0.0", "secure_valid": "result=VALID input_length=7 elapsed_ms=0.0"}, "f2": {"token1": "00003b15000042e900000486000033d2", "token2": "00000b300000504100006ec100001c9c", "attempts": 31, "seed": 1797299112, "predicted": "00000b300000504100006ec100001c9c", "safe_token1": "2447aaf85f33dcc0bdf7b1076601a891", "safe_token2": "84cdfcef365f62997db4413d45e4a46b", "safe_attempts": 61, "safe_match": null}, "f3": {"vuln": ["error-query#1 -> handled error on db-conn-1 (connection not released) | idle=2/3", "error-query#2 -> handled error on db-conn-2 (connection not released) | idle=1/3", "error-query#3 -> handled error on db-conn-3 (connection not released) | idle=0/3", "error-query#4 -> Connection pool exhausted | idle=0/3", "error-query#5 -> Connection pool exhausted | idle=0/3", "valid-query -> FAILED: Connection pool exhausted | idle=0/3"], "safe": ["error-query#1 -> handled error on db-conn-1 (connection released) | idle=3/3", "error-query#2 -> handled error on db-conn-2 (connection released) | idle=3/3", "error-query#3 -> handled error on db-conn-3 (connection released) | idle=3/3", "error-query#4 -> handled error on db-conn-1 (connection released) | idle=3/3", "error-query#5 -> handled error on db-conn-2 (connection released) | idle=3/3", "valid-query -> stock(SKU-001)=321 via db-conn-3 | idle=3/3"]}, "f4": {"payload": "12345 & echo INJECTED_BY_ATTACKER", "vuln_output": "result=exit=0 output=LOGISUPPLY-BARCODE 12345  INJECTED_BY_ATTACKER", "safe_rejected": "result=REJECTED barcode text must match [A-Za-z0-9-]{1,32}", "safe_valid": "result=LOGI-BARCODE-12345"}, "f5": {"vuln_stdout": ["phase=checked file=inventory_export.tmp exists=false", "phase=written file=inventory_export.tmp bytes=41"], "victim_after": "sku,stock\nSKU-001,0\nSKU-002,17\nSKU-003,4\n", "victim_overwritten": true, "safe_stdout": ["phase=created file=inventory-export-5c05d8c1fc61cfd3.tmp bytes=41 method=CREATE_NEW+random-name"], "created_file": "inventory-export-5c05d8c1fc61cfd3.tmp", "victim_intact": true, "victim_original": "root:5f4dcc3b5aa765d61d8327deb882cf99:0:0:root:/root:/bin/sh\n"}, "f6": {"vuln_before": "stock=120", "vuln_accepted": {"status": 200, "body": "accepted sku=SKU-001 stock=0 reorder=triggered"}, "vuln_after": "stock=0", "no_key": {"status": 401, "body": "unauthorized"}, "wrong_key": {"status": 401, "body": "unauthorized"}, "range_bad": {"status": 422, "body": "invalid telemetry"}, "after_attacks": {"status": 200, "body": "stock=120"}, "valid": {"status": 200, "body": "accepted sku=SKU-001 stock=95"}, "after_valid": {"status": 200, "body": "stock=95"}}, "sast": {"vuln_raw": 13, "secure_raw": 10, "tool": "semgrep-core version: 1.123.0"}};
 const FLAWS = [{"id": 1, "short": "ReDoS", "title": "Regular Expression Denial of Service", "where": "POST /inventory/search", "cwe": "CWE-1333", "summary": "A nested-quantifier regex is applied to an unbounded SKU string, so one crafted request can stall the search worker.", "vulnDesc": "The SKU validator uses ^([a-zA-Z0-9]+)+$. A non-matching string makes the engine retry exponentially many splits.", "safeDesc": "Unroll the pattern to ^[a-zA-Z0-9]{1,64}$ and reject over-length input before the regex engine runs.", "vCode": "SKU = re.compile(r\"^([a-zA-Z0-9]+)+$\")\nvalid = SKU.fullmatch(sku) is not None", "sCode": "MAX_SKU_LENGTH = 64\nSKU = re.compile(r\"^[a-zA-Z0-9]{1,64}$\")\nif len(sku) > MAX_SKU_LENGTH: reject()", "evidence": "CPython 3.12.14 measured growth: 19→21→23→25→27 characters takes 6.6 → 26.1 → 99.8 → 397.0 → 1561.4 ms. 5,001 characters: vulnerable build times out after 2.0 s; secure build rejects in 0.0 ms."}, {"id": 2, "short": "Weak PRNG", "title": "Weak PRNG for Session Keys", "where": "SessionKeyGenerator.cpp", "cwe": "CWE-338", "summary": "Session tokens are generated from srand(time(NULL)) and rand(); an attacker who knows the approximate issue time can search the seed space.", "vulnDesc": "A 32-bit time seed and four rand() outputs make the next token predictable once the seed is found.", "safeDesc": "Use 128-bit tokens from the operating-system CSPRNG (BCryptGenRandom) and never derive a secret from the clock.", "vCode": "std::srand((unsigned)seed);   // seed = time(NULL)\nfor (int i=0; i<4; ++i) token += rand_hex8();", "sCode": "unsigned char buffer[16];\nBCryptGenRandom(nullptr, buffer, sizeof(buffer),\n                BCRYPT_USE_SYSTEM_PREFERRED_RNG);", "evidence": "Vulnerable build: seed recovered in 31 candidate attempts; token2 predicted exactly. Secure build: 61 time-based seeds tested, no match; 128-bit CSPRNG tokens."}, {"id": 3, "short": "Resource leak", "title": "Resource Leaks in Streams", "where": "InventoryDAO.java · Export.cpp", "cwe": "CWE-404", "summary": "The error path returns without releasing the borrowed database connection, so repeated errors drain the pool.", "vulnDesc": "The connection is borrowed before the validation check and never released on the error return.", "safeDesc": "Wrap the connection in an AutoCloseable lease and use try-with-resources so close() runs on every path.", "vCode": "String conn = pool.borrow();\nif (!valid) return \"handled error\";   // never released\nreturn \"stock=321 via \" + conn;", "sCode": "try (ConnectionPool.Lease lease = pool.borrow()) {\n    if (!valid) return \"handled error\";\n    return \"stock=321 via \" + lease.name();\n}   // close() on every path", "evidence": "Vulnerable build: a 3-connection pool drops to 0/3 after three errors and the next valid query fails. Secure build: pool stays at 3/3 and the valid query returns stock(SKU-001)=321."}, {"id": 4, "short": "Command injection", "title": "Command Injection in Barcodes", "where": "POST /api/v1/barcode/generate · CLI reproduction", "cwe": "CWE-78", "summary": "User text is concatenated into a cmd.exe command. Shell metacharacters become syntax. The CLI harness reproduces this API input logic.", "vulnDesc": "The barcode text is appended to an OS command string and handed to cmd.exe /c.", "safeDesc": "Remove the shell, validate the text with ^[A-Za-z0-9-]{1,32}$ and return it as simulated output; no barcode image is generated.", "vCode": "new ProcessBuilder(\"cmd.exe\", \"/c\",\n    \"echo LOGISUPPLY-BARCODE \" + input).start();", "sCode": "ALLOWED = Pattern.compile(\"^[A-Za-z0-9-]{1,32}$\");\nif (!ALLOWED.matcher(input).matches()) reject();\nreturn \"LOGI-BARCODE-\" + input;", "evidence": "Payload 12345 & echo INJECTED_BY_ATTACKER: vulnerable output includes INJECTED_BY_ATTACKER. Secure build returns REJECTED for the payload and LOGI-BARCODE-12345 for the valid input. The harness is not an HTTP service."}, {"id": 5, "short": "TOCTOU temp file", "title": "Temporary-File Race Condition (TOCTOU)", "where": "/tmp/inventory_export.tmp", "cwe": "CWE-367 · CWE-377", "summary": "The export checks a fixed temporary path, then opens it later. An attacker can swap that path for a hard link to a synthetic victim file between the two steps.", "vulnDesc": "A static name in a shared directory is checked and later opened with truncation. The path can be replaced during the window.", "safeDesc": "Create a random file with a CSPRNG name in a dedicated export directory, using CREATE_NEW (or O_CREAT|O_EXCL) so an existing link cannot be followed.", "vCode": "auto target = shared / \"inventory_export.tmp\";\nif (exists(target)) return 4;        // check\nsleep_for(window);                   // export work\nstd::ofstream out(target, trunc);     // use", "sCode": "randomHex(suffix);                   // 64-bit CSPRNG\nCreateFileA(exportDir / (\"inventory-export-\" + suffix + \".tmp\"),\n            ..., CREATE_NEW, ...);", "evidence": "Vulnerable build: a Windows hard link placed at the fixed path during the 1,000 ms window; synthetic victim file overwritten with the CSV export. Secure build: synthetic victim file intact; random export file created in the dedicated export directory. The demo does not set a Windows ACL."}, {"id": 6, "short": "Unauthenticated IoT", "title": "Unauthenticated IoT Telemetry", "where": "POST /iot/v1/telemetry", "cwe": "CWE-306", "summary": "Any caller can post stock telemetry. There is no device identity, API key, or stock-range validation.", "vulnDesc": "The telemetry handler accepts any JSON body and writes the supplied stock value directly into the inventory record.", "safeDesc": "Require a shared API key from the environment, compare it in constant time, check the SKU exists and the stock is 0–1000, then update.", "vCode": "// no API key, no identity, no range check\nSTOCK_LEVELS.put(sku, stock);", "sCode": "if (!MessageDigest.isEqual(supplied, EXPECTED)) return 401;\nif (stock < 0 || stock > 1000) return 422;\nSTOCK_LEVELS.put(sku, stock);", "evidence": "Vulnerable build: no key → HTTP 200, stock 120 → 0, reorder triggered. Secure build: no key 401; wrong key 401; stock=99999 422; stock stays 120. Valid key + stock=95 → 200, stock=95. The shared key authenticates the request but not a specific device; field extraction uses regex, not a full JSON parser."}];
+const VIDEO_DATA = {"1": {"demo": {"src": "videos/TTTN3133_LogiSupply_Demo_Flaw01_ReDoS.mp4", "poster": "videos/posters/Flaw01_ReDoS.jpg", "duration": "0:51", "speed": "0.8×", "title": "ReDoS in inventory search"}, "code": {"src": "code-videos/TTTN3133_LogiSupply_CodeWalkthrough_Flaw01_ReDoS.mp4", "poster": "code-videos/posters/Flaw01_ReDoS.jpg", "duration": "1:14", "speed": "0.9×", "title": "ReDoS in Inventory Search"}}, "2": {"demo": {"src": "videos/TTTN3133_LogiSupply_Demo_Flaw02_Weak_PRNG.mp4", "poster": "videos/posters/Flaw02_Weak_PRNG.jpg", "duration": "0:52", "speed": "0.9×", "title": "Weak PRNG for session keys"}, "code": {"src": "code-videos/TTTN3133_LogiSupply_CodeWalkthrough_Flaw02_Weak_PRNG.mp4", "poster": "code-videos/posters/Flaw02_Weak_PRNG.jpg", "duration": "1:11", "speed": "0.9×", "title": "Weak PRNG for Session Keys"}}, "3": {"demo": {"src": "videos/TTTN3133_LogiSupply_Demo_Flaw03_Resource_Leak.mp4", "poster": "videos/posters/Flaw03_Resource_Leak.jpg", "duration": "0:46", "speed": "0.9×", "title": "Resource leak in the DAO"}, "code": {"src": "code-videos/TTTN3133_LogiSupply_CodeWalkthrough_Flaw03_Resource_Leak.mp4", "poster": "code-videos/posters/Flaw03_Resource_Leak.jpg", "duration": "1:12", "speed": "0.9×", "title": "Resource Leak in the DAO"}}, "4": {"demo": {"src": "videos/TTTN3133_LogiSupply_Demo_Flaw04_Command_Injection.mp4", "poster": "videos/posters/Flaw04_Command_Injection.jpg", "duration": "1:01", "speed": "0.9×", "title": "Command Injection in Barcodes"}, "code": {"src": "code-videos/TTTN3133_LogiSupply_CodeWalkthrough_Flaw04_Command_Injection.mp4", "poster": "code-videos/posters/Flaw04_Command_Injection.jpg", "duration": "1:20", "speed": "0.9×", "title": "Command Injection in Barcodes"}}, "5": {"demo": {"src": "videos/TTTN3133_LogiSupply_Demo_Flaw05_TOCTOU.mp4", "poster": "videos/posters/Flaw05_TOCTOU.jpg", "duration": "0:55", "speed": "0.9×", "title": "Temporary-File Race Condition"}, "code": {"src": "code-videos/TTTN3133_LogiSupply_CodeWalkthrough_Flaw05_TOCTOU.mp4", "poster": "code-videos/posters/Flaw05_TOCTOU.jpg", "duration": "1:28", "speed": "0.9×", "title": "Temporary-File Race Condition"}}, "6": {"demo": {"src": "videos/TTTN3133_LogiSupply_Demo_Flaw06_IoT_Telemetry.mp4", "poster": "videos/posters/Flaw06_IoT_Telemetry.jpg", "duration": "1:04", "speed": "0.9×", "title": "Unauthenticated IoT Telemetry"}, "code": {"src": "code-videos/TTTN3133_LogiSupply_CodeWalkthrough_Flaw06_IoT_Telemetry.mp4", "poster": "code-videos/posters/Flaw06_IoT_Telemetry.jpg", "duration": "1:43", "speed": "0.9×", "title": "Unauthenticated IoT Telemetry"}}};
 const state = {selected: 1, busy: false, status: {}, outputs: {}, skuLen: 5001, barcode: V.f4.payload, stockInput: 0, apiKey: "", stock: 120};
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
@@ -382,11 +381,23 @@ function selectFlaw(id) {
   $("vulnCode").textContent = f.vCode;
   $("safeCode").textContent = f.sCode;
   $("evidenceText").textContent = f.evidence;
-  if ($("watchLink")) $("watchLink").href = "#video-" + id;
+  setMedia(id);
   $("interactive").innerHTML = controlsHTML(id);
   bindControls(id);
   if (id === 3) paintPool(3);
   updateStatus();
+}
+
+function setMedia(id) {
+  const m = VIDEO_DATA[String(id)];
+  const dv = $("demoVideo"), cv = $("codeVideo");
+  if (!m || !dv || !cv) return;
+  try { dv.pause(); cv.pause(); } catch (e) {}
+  dv.poster = m.demo.poster; dv.src = m.demo.src; dv.load();
+  cv.poster = m.code.poster; cv.src = m.code.src; cv.load();
+  $("demoMeta").textContent = `${m.demo.duration}  ·  ${m.demo.speed} speed`;
+  $("codeMeta").textContent = `${m.code.duration}  ·  ${m.code.speed} speed`;
+  $("mediaKicker").textContent = `FLAW ${String(id).padStart(2, "0")} · WATCH THIS FLAW`;
 }
 
 async function runAll() {

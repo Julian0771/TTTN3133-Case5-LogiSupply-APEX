@@ -1,0 +1,234 @@
+[
+  {
+    "flaw": 1,
+    "title": "ReDoS in Inventory Search",
+    "subtitle": "A pattern that never stops",
+    "cwe": "CWE-1333",
+    "change": "Unroll the regex and cap the SKU at 64 characters before matching.",
+    "file": "TTTN3133_LogiSupply_CodeWalkthrough_Flaw01_ReDoS.mp4",
+    "poster": "posters/Flaw01_ReDoS.jpg",
+    "duration": 74.33,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 10.22
+      },
+      "v1": {
+        "start": 11.41,
+        "duration": 14.67
+      },
+      "v2": {
+        "start": 26.69,
+        "duration": 12.22
+      },
+      "s1": {
+        "start": 39.52,
+        "duration": 15.0
+      },
+      "s2": {
+        "start": 55.13,
+        "duration": 10.11
+      },
+      "outro": {
+        "start": 65.97,
+        "duration": 6.22
+      }
+    },
+    "frames": 47,
+    "speed": 0.9
+  },
+  {
+    "flaw": 2,
+    "title": "Weak PRNG for Session Keys",
+    "subtitle": "The clock is not a secret",
+    "cwe": "CWE-338",
+    "change": "Replace srand(time(NULL)) + rand() with BCryptGenRandom (16 bytes, 128-bit token).",
+    "file": "TTTN3133_LogiSupply_CodeWalkthrough_Flaw02_Weak_PRNG.mp4",
+    "poster": "posters/Flaw02_Weak_PRNG.jpg",
+    "duration": 71.77,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 9.0
+      },
+      "v1": {
+        "start": 10.19,
+        "duration": 11.67
+      },
+      "v2": {
+        "start": 22.47,
+        "duration": 12.0
+      },
+      "s1": {
+        "start": 35.08,
+        "duration": 10.11
+      },
+      "s2": {
+        "start": 45.8,
+        "duration": 15.33
+      },
+      "outro": {
+        "start": 61.86,
+        "duration": 7.78
+      }
+    },
+    "frames": 48,
+    "speed": 0.9
+  },
+  {
+    "flaw": 3,
+    "title": "Resource Leak in the DAO",
+    "subtitle": "Errors that never give the connection back",
+    "cwe": "CWE-404",
+    "change": "Use an AutoCloseable Lease in try-with-resources, so close() runs on every path.",
+    "file": "TTTN3133_LogiSupply_CodeWalkthrough_Flaw03_Resource_Leak.mp4",
+    "poster": "posters/Flaw03_Resource_Leak.jpg",
+    "duration": 72.1,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 10.22
+      },
+      "v1": {
+        "start": 11.41,
+        "duration": 12.0
+      },
+      "v2": {
+        "start": 24.02,
+        "duration": 9.22
+      },
+      "s1": {
+        "start": 33.86,
+        "duration": 13.56
+      },
+      "s2": {
+        "start": 48.02,
+        "duration": 14.89
+      },
+      "outro": {
+        "start": 63.63,
+        "duration": 6.33
+      }
+    },
+    "frames": 46,
+    "speed": 0.9
+  },
+  {
+    "flaw": 4,
+    "title": "Command Injection in Barcodes",
+    "subtitle": "A barcode that is also a command",
+    "cwe": "CWE-78",
+    "change": "Remove the shell and validate the input with a strict allowlist; return simulated text only.",
+    "file": "TTTN3133_LogiSupply_CodeWalkthrough_Flaw04_Command_Injection.mp4",
+    "poster": "posters/Flaw04_Command_Injection.jpg",
+    "duration": 80.9,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 9.44
+      },
+      "v1": {
+        "start": 10.63,
+        "duration": 12.22
+      },
+      "v2": {
+        "start": 23.47,
+        "duration": 13.78
+      },
+      "s1": {
+        "start": 37.86,
+        "duration": 13.33
+      },
+      "s2": {
+        "start": 51.8,
+        "duration": 20.44
+      },
+      "outro": {
+        "start": 72.97,
+        "duration": 5.78
+      }
+    },
+    "frames": 46,
+    "speed": 0.9
+  },
+  {
+    "flaw": 5,
+    "title": "Temporary-File Race Condition",
+    "subtitle": "The file changed between check and open",
+    "cwe": "CWE-367 · CWE-377",
+    "change": "Use a CSPRNG suffix and create the export file exclusively with CREATE_NEW.",
+    "file": "TTTN3133_LogiSupply_CodeWalkthrough_Flaw05_TOCTOU.mp4",
+    "poster": "posters/Flaw05_TOCTOU.jpg",
+    "duration": 88.9,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 10.44
+      },
+      "v1": {
+        "start": 11.63,
+        "duration": 11.56
+      },
+      "v2": {
+        "start": 23.8,
+        "duration": 19.56
+      },
+      "s1": {
+        "start": 43.97,
+        "duration": 16.0
+      },
+      "s2": {
+        "start": 60.58,
+        "duration": 18.11
+      },
+      "outro": {
+        "start": 79.41,
+        "duration": 7.33
+      }
+    },
+    "frames": 46,
+    "speed": 0.9
+  },
+  {
+    "flaw": 6,
+    "title": "Unauthenticated IoT Telemetry",
+    "subtitle": "Anyone can rewrite the stock",
+    "cwe": "CWE-306",
+    "change": "Authenticate first, validate fields before changing state; shared key is not device identity.",
+    "file": "TTTN3133_LogiSupply_CodeWalkthrough_Flaw06_IoT_Telemetry.mp4",
+    "poster": "posters/Flaw06_IoT_Telemetry.jpg",
+    "duration": 103.27,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 10.33
+      },
+      "v1": {
+        "start": 11.52,
+        "duration": 13.0
+      },
+      "v2": {
+        "start": 25.13,
+        "duration": 11.33
+      },
+      "s1": {
+        "start": 37.08,
+        "duration": 22.67
+      },
+      "s2a": {
+        "start": 60.36,
+        "duration": 13.89
+      },
+      "s2b": {
+        "start": 74.86,
+        "duration": 17.67
+      },
+      "outro": {
+        "start": 93.24,
+        "duration": 7.89
+      }
+    },
+    "frames": 61,
+    "speed": 0.9
+  }
+]

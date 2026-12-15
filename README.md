@@ -127,5 +127,6 @@ authorisation semantics that the pattern rules do not detect.
 The project root holds the English report (`report/`), the 12-slide deck (`slides/`), the slide-by-slide
 speaker script (`script/`), the live demo script (`script/`), and the interactive HTML demo (`web/`).
 PDF copies of the report, slides and scripts are also included in `docs/`; the interactive demo at
-`docs/interactive.html` / `docs/index.html` embeds six separate flaw demo videos in `docs/videos/`
-(Flaw 01 at 0.8×, Flaws 02–06 at 0.9×).
+`docs/interactive.html` / `docs/index.html` embeds, inside each matching flaw stage, that flaw's
+demo video and code-walkthrough video (assets in `docs/videos/` and `docs/code-videos/`;
+Flaw 01 demo at 0.8×, all other videos at 0.9×).
