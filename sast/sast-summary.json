@@ -1,7 +1,7 @@
 {
   "tool": "semgrep-core version: 1.123.0",
   "rules": "sast/rules.yml",
-  "generated_at": "2026-12-14T22:24:40",
+  "generated_at": "2026-12-15T09:47:30",
   "vulnerable": {
     "total": 13,
     "rules": [
@@ -77,16 +77,16 @@
         "verdict": "FP/INFO",
         "mapping": "Informational review only",
         "locations": [
-          "src\\secure\\BarcodeService.java:24",
-          "src\\secure\\BarcodeService.java:28",
-          "src\\secure\\BarcodeService.java:30",
+          "src\\secure\\BarcodeService.java:25",
+          "src\\secure\\BarcodeService.java:29",
+          "src\\secure\\BarcodeService.java:31",
           "src\\secure\\InventoryDAO.java:88",
           "src\\secure\\InventoryDAO.java:94",
           "src\\secure\\InventoryDAO.java:97",
-          "src\\secure\\TelemetryServer.java:33",
-          "src\\secure\\TelemetryServer.java:45",
-          "src\\secure\\TelemetryServer.java:63",
-          "src\\secure\\TelemetryServer.java:93"
+          "src\\secure\\TelemetryServer.java:37",
+          "src\\secure\\TelemetryServer.java:49",
+          "src\\secure\\TelemetryServer.java:67",
+          "src\\secure\\TelemetryServer.java:97"
         ]
       }
     ],

@@ -2,7 +2,7 @@
 
 - Tool: `semgrep-core version: 1.123.0`
 - Rules: `sast/rules.yml` (custom rule pack applied equally to both trees)
-- Generated: 2026-12-14T22:24:40
+- Generated: 2026-12-15T09:47:30
 - Vulnerable targets: 6 files
 - Secure targets: 6 files
 
