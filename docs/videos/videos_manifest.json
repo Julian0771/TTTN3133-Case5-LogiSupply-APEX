@@ -1,0 +1,184 @@
+[
+  {
+    "flaw": 1,
+    "title": "ReDoS in inventory search",
+    "subtitle": "A pattern that never stops",
+    "kicker": "FLAW 01  ·  REDOS IN INVENTORY SEARCH",
+    "file": "TTTN3133_LogiSupply_Demo_Flaw01_ReDoS.mp4",
+    "poster": "posters/Flaw01_ReDoS.jpg",
+    "duration": 51.5,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 9.37
+      },
+      "vuln": {
+        "start": 12.03,
+        "duration": 13.5
+      },
+      "secure": {
+        "start": 27.41,
+        "duration": 16.0
+      },
+      "outro": {
+        "start": 44.21,
+        "duration": 5.0
+      }
+    },
+    "frames": 69,
+    "speed": 0.8
+  },
+  {
+    "flaw": 2,
+    "title": "Weak PRNG for session keys",
+    "subtitle": "The clock is not a secret",
+    "kicker": "FLAW 02  ·  WEAK PRNG FOR SESSION KEYS",
+    "file": "TTTN3133_LogiSupply_Demo_Flaw02_Weak_PRNG.mp4",
+    "poster": "posters/Flaw02_Weak_PRNG.jpg",
+    "duration": 52.0,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 10.11
+      },
+      "vuln": {
+        "start": 12.47,
+        "duration": 14.44
+      },
+      "secure": {
+        "start": 28.58,
+        "duration": 15.22
+      },
+      "outro": {
+        "start": 44.52,
+        "duration": 5.44
+      }
+    },
+    "frames": 76,
+    "speed": 0.9
+  },
+  {
+    "flaw": 3,
+    "title": "Resource leak in the DAO",
+    "subtitle": "Errors that never give the connection back",
+    "kicker": "FLAW 03  ·  RESOURCE LEAK IN THE DAO",
+    "file": "TTTN3133_LogiSupply_Demo_Flaw03_Resource_Leak.mp4",
+    "poster": "posters/Flaw03_Resource_Leak.jpg",
+    "duration": 46.33,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 8.33
+      },
+      "vuln": {
+        "start": 10.69,
+        "duration": 13.0
+      },
+      "secure": {
+        "start": 25.36,
+        "duration": 13.78
+      },
+      "outro": {
+        "start": 39.86,
+        "duration": 4.44
+      }
+    },
+    "frames": 79,
+    "speed": 0.9
+  },
+  {
+    "flaw": 4,
+    "title": "Command Injection in Barcodes",
+    "subtitle": "A barcode that is also a command",
+    "kicker": "FLAW 04  ·  COMMAND INJECTION IN BARCODES",
+    "file": "TTTN3133_LogiSupply_Demo_Flaw04_Command_Injection.mp4",
+    "poster": "posters/Flaw04_Command_Injection.jpg",
+    "duration": 61.07,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 8.0
+      },
+      "vuln": {
+        "start": 10.36,
+        "duration": 15.11
+      },
+      "secure": {
+        "start": 27.13,
+        "duration": 16.67
+      },
+      "extra": {
+        "start": 46.54,
+        "duration": 8.33
+      },
+      "outro": {
+        "start": 55.6,
+        "duration": 3.44
+      }
+    },
+    "frames": 137,
+    "speed": 0.9
+  },
+  {
+    "flaw": 5,
+    "title": "Temporary-File Race Condition",
+    "subtitle": "The file changed between check and open",
+    "kicker": "FLAW 05  ·  TOCTOU TEMPORARY FILE",
+    "file": "TTTN3133_LogiSupply_Demo_Flaw05_TOCTOU.mp4",
+    "poster": "posters/Flaw05_TOCTOU.jpg",
+    "duration": 55.1,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 9.11
+      },
+      "vuln": {
+        "start": 11.47,
+        "duration": 16.44
+      },
+      "secure": {
+        "start": 29.58,
+        "duration": 17.0
+      },
+      "outro": {
+        "start": 47.3,
+        "duration": 5.78
+      }
+    },
+    "frames": 77,
+    "speed": 0.9
+  },
+  {
+    "flaw": 6,
+    "title": "Unauthenticated IoT Telemetry",
+    "subtitle": "Anyone can rewrite the stock",
+    "kicker": "FLAW 06  ·  UNAUTHENTICATED IOT TELEMETRY",
+    "file": "TTTN3133_LogiSupply_Demo_Flaw06_IoT_Telemetry.mp4",
+    "poster": "posters/Flaw06_IoT_Telemetry.jpg",
+    "duration": 64.6,
+    "timeline": {
+      "intro": {
+        "start": 0.0,
+        "duration": 7.56
+      },
+      "vuln": {
+        "start": 9.91,
+        "duration": 10.0
+      },
+      "secure": {
+        "start": 21.58,
+        "duration": 16.78
+      },
+      "extra": {
+        "start": 42.18,
+        "duration": 12.78
+      },
+      "outro": {
+        "start": 55.68,
+        "duration": 6.89
+      }
+    },
+    "frames": 171,
+    "speed": 0.9
+  }
+]
